@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surya S — Software Developer</title>
+  <meta name="description"
+    content="Surya S — MCA graduate & software developer specializing in cloud, DevOps, and secure systems. Java Developer Intern at Blesz Technology.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #0B1524;
+      --paper-raised: #122139;
+      --ink: #F7F6F2;
+      --ink-soft: #AFC0D6;
+      --heading: #FFFFFF;
+      --line: #25344E;
+      --teal: #E8823B;
+      --teal-deep: #F7F6F2;
+      --amber: #F2A65A;
+      --ok: #4FBE8C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle, rgba(232, 130, 59, 0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .serif {
+      font-family: 'Newsreader', serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* pipeline rail */
+    .rail {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    @media (max-width:860px) {
+      .rail {
+        display: none;
+      }
+    }
+
+    .rail-line {
+      flex: 1;
+      width: 2px;
+      background: var(--line);
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .rail-line .fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--teal);
+      height: 0%;
+      transition: height .15s linear;
+    }
+
+    .rail-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--line);
+      border: 2px solid var(--paper);
+      position: relative;
+      z-index: 2;
+    }
+
+    .rail-dot.active {
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(31, 122, 115, .15);
+    }
+
+    .rail-label {
+      position: absolute;
+      left: 76px;
+      font-size: 10px;
+      letter-spacing: .08em;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    header.hero {
+      padding: 120px 0 80px;
+      position: relative;
+    }
+
+    .status-line {
+      font-size: 12.5px;
+      color: var(--teal-deep);
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 4px;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: rise .5s forwards;
+    }
+
+    .status-line .tag {
+      color: var(--ink-soft);
+    }
+
+    .status-line .ok {
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-name {
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: 0.98;
+      margin: 22px 0 6px;
+      letter-spacing: -.01em;
+      color: var(--heading);
+    }
+
+    .hero-role {
+      font-size: clamp(16px, 2.4vw, 20px);
+      color: var(--ink-soft);
+      margin-bottom: 26px;
+    }
+
+    .hero-role .swap {
+      color: var(--teal-deep);
+      font-weight: 600;
+      border-bottom: 2px solid var(--amber);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn {
+      font-family: 'Inter';
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 3px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--teal-deep);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(232, 130, 59, .3);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    section {
+      padding: 70px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 16px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    h2.section-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(28px, 3.6vw, 38px);
+      margin: 0 0 28px;
+      color: var(--heading);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 48px;
+    }
+
+    @media(max-width:760px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-copy p {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    .fact-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+
+    .fact-card .k {
+      font-family: 'JetBrains Mono';
+      font-size: 11px;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .fact-card .v {
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    /* skills */
+    .skill-cat {
+      margin-bottom: 26px;
+    }
+
+    .skill-cat h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      font-family: 'JetBrains Mono';
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 13.5px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper-raised);
+      color: var(--ink);
+      transition: .15s;
+    }
+
+    .pill:hover {
+      border-color: var(--teal);
+      color: var(--teal-deep);
+      transform: translateY(-2px);
+    }
+
+    /* projects */
+    .proj {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper-raised);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--teal);
+    }
+
+    .proj h3 {
+      font-family: 'Newsreader';
+      font-size: 22px;
+      margin: 0 0 4px;
+      color: var(--heading);
+    }
+
+    .proj .meta {
+      font-family: 'JetBrains Mono';
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .proj ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+
+    .proj .stack {
+      margin-top: 14px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stack span {
+      font-family: 'JetBrains Mono';
+      font-size: 11px;
+      background: rgba(232, 130, 59, .12);
+      color: var(--amber);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    /* timeline (experience/education) */
+    .tl {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .tl::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 1.5px;
+      background: var(--line);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid var(--paper);
+    }
+
+    .tl-item .when {
+      font-family: 'JetBrains Mono';
+      font-size: 11.5px;
+      color: var(--teal-deep);
+    }
+
+    .tl-item h4 {
+      margin: 4px 0 2px;
+      font-size: 17px;
+      color: var(--heading);
+    }
+
+    .tl-item .org {
+      color: var(--ink-soft);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .tl-item p {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* certifications */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .cert {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 16px 18px;
+      background: var(--paper-raised);
+    }
+
+    .cert .name {
+      font-weight: 600;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+      color: var(--heading);
+    }
+
+    .cert .org {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .cert .date {
+      font-family: 'JetBrains Mono';
+      font-size: 10.5px;
+      color: var(--teal);
+      margin-top: 8px;
+    }
+
+    footer {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+
+    footer .links {
+      display: flex;
+      gap: 22px;
+      justify-content: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+    }
+
+    footer a:hover {
+      border-color: var(--teal);
+    }
+
+    footer .fine {
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-family: 'JetBrains Mono';
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, var(#142B4A), #142B4A);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 48px;
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .contact-box h2 {
+      font-family: 'Newsreader';
+      font-size: 32px;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .contact-box p {
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 420px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="rail" id="rail"></div>
+
+  <header class="hero wrap">
+    <div class="status-line" style="animation-delay:.05s">
+      <span class="tag mono">$</span><span class="mono">whoami</span>
+    </div>
+    <div class="status-line" style="animation-delay:.2s">
+      <span class="ok mono">✓</span><span class="mono tag">status:</span><span class="mono">available for
+        opportunities</span>
+    </div>
+    <h1 class="hero-name serif">Surya S</h1>
+    <p class="hero-role">Software Developer — <span class="swap" id="roleSwap">Cloud &amp; DevOps</span> · MCA,
+      Manonmaniam Sundaranar University</p>
+    <p style="max-width:560px;color:var(--ink-soft);font-size:15.5px;line-height:1.7;">
+      I build and ship web systems, then keep them running — from AWS DevOps pipelines to AES-encrypted
+      storage. Currently a Java Developer Intern, previously led the college web team.
+    </p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-primary">Get in touch →</a>
+      <a href="#projects" class="btn btn-outline">View projects</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap reveal">
+      <div class="eyebrow">01 · about</div>
+      <h2 class="section-title serif">Builder first, operator always.</h2>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I'm an MCA student from Tirunelveli, Tamil Nadu, with a track record of shipping real software
+            for real users — starting with maintaining my college's official website and library management
+            system, and now interning as a Java Developer at Blesz Technology.</p>
+          <p>What sets my work apart is a systems mindset: I don't just write features, I think about how
+            they deploy, scale, and stay secure. That's why my certification path runs deep through AWS
+            DevOps, cloud security, and networking, alongside hands-on projects like an AES-256 encrypted
+            note-taking app.</p>
+          <p>Outside of coursework, I've completed job simulations with Deloitte, Accenture, PwC, and
+            Cognizant — using them to pressure-test my skills against industry problems before I graduate.</p>
+        </div>
+        <div>
+          <div class="fact-card">
+            <div class="k">Based in</div>
+            <div class="v">Tirunelveli, Tamil Nadu, India</div>
+          </div>
+          <div class="fact-card">
+            <div class="k">Current role</div>
+            <div class="v">Java Developer Intern, Blesz Technology</div>
+          </div>
+          <div class="fact-card">
+            <div class="k">Focus areas</div>
+            <div class="v">Web Development · Cloud/DevOps · Leadership</div>
+          </div>
+          <div class="fact-card">
+            <div class="k">Certifications earned</div>
+            <div class="v">14+ across AWS, Forage, Google, NVIDIA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap reveal">
+      <div class="eyebrow">02 · skills</div>
+      <h2 class="section-title serif">What I work with</h2>
+
+      <div class="skill-cat">
+        <h3>Cloud &amp; DevOps</h3>
+        <div class="pill-row">
+          <span class="pill">AWS CLI</span><span class="pill">AWS DevOps Tools</span><span class="pill">Cloud
+            Security</span>
+          <span class="pill">CI/CD Concepts</span><span class="pill">Networking</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Development</h3>
+        <div class="pill-row">
+          <span class="pill">Java</span><span class="pill">Python</span><span class="pill">SQL</span>
+          <span class="pill">Web Development (HTML/CSS/JS)</span><span class="pill">Koha LMS</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Security</h3>
+        <div class="pill-row">
+          <span class="pill">AES-256 Encryption</span><span class="pill">Key Derivation</span><span class="pill">Secure
+            Storage Design</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Data &amp; AI Tools</h3>
+        <div class="pill-row">
+          <span class="pill">Power BI</span><span class="pill">Data Analytics &amp; Visualization</span><span
+            class="pill">AI Fundamentals</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Leadership</h3>
+        <div class="pill-row">
+          <span class="pill">Team Collaboration</span><span class="pill">Adaptability</span><span class="pill">Web Team
+            Leadership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap reveal">
+      <div class="eyebrow">03 · projects</div>
+      <h2 class="section-title serif">Featured work</h2>
+
+      <div class="proj">
+        <h3>College Website Development &amp; Maintenance</h3>
+        <div class="meta">MAR 2023 — MAY 2024 · TEAM PROJECT</div>
+        <ul>
+          <li>Developed and maintained the official college website end-to-end.</li>
+          <li>Optimized performance and ensured smooth functionality for all visitors.</li>
+          <li>Updated content, hardened security, and resolved issues on an ongoing basis.</li>
+        </ul>
+        <div class="stack"><span>Web Dev</span><span>Performance</span><span>Security</span></div>
+      </div>
+
+      <div class="proj">
+        <h3>Koha Library Management System Implementation</h3>
+        <div class="meta">DEC 2023 — MAY 2024 · TEAM PROJECT</div>
+        <ul>
+          <li>Set up and customized Koha LMS for the college library from the ground up.</li>
+          <li>Configured cataloging, circulation, and user management features.</li>
+          <li>Integrated essential modules to streamline day-to-day library operations.</li>
+        </ul>
+        <div class="stack"><span>Koha</span><span>Systems Config</span><span>Library Ops</span></div>
+      </div>
+
+      <div class="proj">
+        <h3>AI Data Analyst Agent For Sales Data</h3>
+        <div class="meta">PERSONAL PROJECT</div>
+        <ul>
+          <li>Business owners lacked any decision-support tool — raw sales data produced no actionable insights, trend
+            signals, or scenario visibility, blocking data-driven strategy and profitability analysis</li>
+          <li>Built an AI-powered analytics engine using Python pipelines and LLM API; automated data quality checks,
+            generated quantitative trend summaries with 3-scenario planning views, and delivered visual decision
+            dashboards — applying 80/20 analysis to surface highest-impact profitability insights.</li>
+          <li>Delivered decision-ready intelligence contributing to a 7% monthly sales increase; demonstrated end-to-end
+            strategic analytics capability: data extraction → sensitivity modelling → executive narrative → measurable
+            business outcome.</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>LLM API</span><span>Profitability Insights</span></div>
+      </div>
+
+      <div class="proj">
+        <h3>Secure Note App using AES</h3>
+        <div class="meta">PERSONAL PROJECT</div>
+        <ul>
+          <li>Built a secure note-taking app implementing AES-256 encryption for data protection.</li>
+          <li>Applied password-based key derivation and local encrypted storage.</li>
+          <li>Focused on data privacy and cryptographic integrity to safeguard user information.</li>
+        </ul>
+        <div class="stack"><span>AES-256</span><span>Key Derivation</span><span>Encrypted Storage</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap reveal">
+      <div class="eyebrow">04 · experience</div>
+      <h2 class="section-title serif">Where I've worked</h2>
+      <div class="tl">
+        <div class="tl-item">
+          <div class="when">FEB 2026 — MAY 2026</div>
+          <h4>Java Developer Intern</h4>
+          <div class="org">Blesz Technology · Chengalpattu</div>
+          <p>Four-month internship building and supporting Java applications in a professional development environment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap reveal">
+      <div class="eyebrow">05 · education</div>
+      <h2 class="section-title serif">Academic background</h2>
+      <div class="tl">
+        <div class="tl-item">
+          <div class="when">2024 — 2026</div>
+          <h4>Master of Computer Applications (MCA)</h4>
+          <div class="org">Manonmaniam Sundaranar University (MSU), Tirunelveli · Computer Applications</div>
+        </div>
+        <div class="tl-item">
+          <div class="when">2021 — 2024</div>
+          <h4>Bachelor of Computer Applications (BCA)</h4>
+          <div class="org">Government Arts and Science College, Kanyakumari · Computer Applications</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap reveal">
+      <div class="eyebrow">06 · certifications</div>
+      <h2 class="section-title serif">Licenses &amp; certifications</h2>
+      <div class="cert-grid">
+        <div class="cert">
+          <div class="name">AWS Command Line Interface Basics</div>
+          <div class="org">Amazon Web Services (AWS)</div>
+          <div class="date">JUN 2025</div>
+        </div>
+        <div class="cert">
+          <div class="name">Advanced Testing Practices Using AWS DevOps Tools</div>
+          <div class="org">Amazon Web Services (AWS)</div>
+          <div class="date">JUN 2025</div>
+        </div>
+        <div class="cert">
+          <div class="name">Cloud Security Essentials for Executives</div>
+          <div class="org">Amazon Web Services (AWS)</div>
+          <div class="date">JUN 2025</div>
+        </div>
+        <div class="cert">
+          <div class="name">Getting Started with DevOps on AWS</div>
+          <div class="org">Amazon Web Services (AWS)</div>
+          <div class="date">JUN 2025</div>
+        </div>
+        <div class="cert">
+          <div class="name">Introduction to Networking</div>
+          <div class="org">NVIDIA</div>
+          <div class="date">JUN 2025</div>
+        </div>
+        <div class="cert">
+          <div class="name">Professional Certificate in DevOps</div>
+          <div class="org">Institute of Management, Technology and Finance</div>
+          <div class="date">JUN 2025</div>
+        </div>
+        <div class="cert">
+          <div class="name">SQL using AI Workshop</div>
+          <div class="org">AI for Techies</div>
+          <div class="date">JUN 2025</div>
+        </div>
+        <div class="cert">
+          <div class="name">Internship Common Aptitude Test</div>
+          <div class="org">Internship Studio</div>
+          <div class="date">MAY 2025</div>
+        </div>
+        <div class="cert">
+          <div class="name">AI for Beginners</div>
+          <div class="org">HP LIFE</div>
+          <div class="date">DEC 2024</div>
+        </div>
+        <div class="cert">
+          <div class="name">PwC Switzerland — Power BI Job Simulation</div>
+          <div class="org">Forage</div>
+          <div class="date">SEP 2024</div>
+        </div>
+        <div class="cert">
+          <div class="name">Accenture North America — Data Analytics &amp; Visualization Job Simulation</div>
+          <div class="org">Forage</div>
+          <div class="date">JUL 2024</div>
+        </div>
+        <div class="cert">
+          <div class="name">Cognizant — Artificial Intelligence Job Simulation</div>
+          <div class="org">Forage</div>
+          <div class="date">JUL 2024</div>
+        </div>
+        <div class="cert">
+          <div class="name">Python</div>
+          <div class="org">HCL GUVI</div>
+          <div class="date">JUN 2023</div>
+        </div>
+        <div class="cert">
+          <div class="name">The Fundamentals of Digital Marketing</div>
+          <div class="org">Google Digital Garage</div>
+          <div class="date">JUN 2023</div>
+        </div>
+        <div class="cert">
+          <div class="name">Introduction to CIP Program</div>
+          <div class="org">OPSWAT Academy</div>
+          <div class="date">JUN 2025 — JUN 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap reveal">
+      <div class="eyebrow">07 · contact</div>
+      <div class="contact-box">
+        <div>
+          <h2>Let's talk.</h2>
+          <p>Open to software development, cloud, and DevOps opportunities. I usually reply within a day.</p>
+        </div>
+        <div class="cta-row">
+          <a href="mailto:suryass1320@gmail.com" class="btn"
+            style="background:var(--teal); color:var(--teal-deep);">Email me</a>
+          <a href="https://www.linkedin.com/in/surya-s-19b366275" target="_blank" class="btn btn-outline"
+            style="border-color:var(--ink); color:var(--ink);">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="mailto:suryass1320@gmail.com">suryass1320@gmail.com</a>
+      <a href="https://www.linkedin.com/in/surya-s-19b366275" target="_blank">LinkedIn</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+    </div>
+    <div class="fine">© 2026 Surya S · built with care, deployed with intent.</div>
+  </footer>
+
+  <script>
+    // scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // role swap text
+    const roles = ["Cloud & DevOps", "Java Development", "Secure Systems", "Web Development"];
+    let ri = 0;
+    setInterval(() => {
+      ri = (ri + 1) % roles.length;
+      const el = document.getElementById('roleSwap');
+      el.style.opacity = 0;
+      setTimeout(() => { el.textContent = roles[ri]; el.style.opacity = 1; }, 250);
+    }, 2600);
+    document.getElementById('roleSwap').style.transition = 'opacity .25s';
+
+    // pipeline rail
+    const sections = ['about', 'skills', 'projects', 'experience', 'education', 'certifications', 'contact']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const rail = document.getElementById('rail');
+    sections.forEach((sec, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'rail-dot';
+      dot.dataset.idx = i;
+      rail.appendChild(dot);
+      if (i < sections.length - 1) {
+        const line = document.createElement('div');
+        line.className = 'rail-line';
+        line.innerHTML = '<div class="fill"></div>';
+        rail.appendChild(line);
+      }
+    });
+    function updateRail() {
+      const dots = rail.querySelectorAll('.rail-dot');
+      const fills = rail.querySelectorAll('.rail-line .fill');
+      let activeIdx = 0;
+      sections.forEach((sec, i) => {
+        const r = sec.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.5) activeIdx = i;
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i <= activeIdx));
+      fills.forEach((f, i) => f.style.height = i < activeIdx ? '100%' : (i === activeIdx ? '40%' : '0%'));
+    }
+    window.addEventListener('scroll', updateRail);
+    updateRail();
+  </script>
+</body>
+
+</html>
